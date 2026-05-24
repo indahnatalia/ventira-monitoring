@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventira | Smart Broiler Monitoring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<div id="login-screen" class="screen-container active">
+    <div class="login-wrap">
+        <div class="login-mark">
+            <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+            <h1>VENTIRA</h1>
+            <p>Sistem Pemantauan Kandang Pintar</p>
+        </div>
+        <div class="login-box">
+            <div class="field">
+                <label>Email</label>
+                <div class="field-inner">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" placeholder="admin@ventira.id">
+                </div>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <div class="field-inner">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="••••••••">
+                </div>
+            </div>
+            <button class="btn-login" id="btnLogin" onclick="login()">Masuk ke Dashboard</button>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ APP ═══════════════ -->
+<div id="app-screen" class="screen-container" style="display:none;">
+
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-dot"><i class="fa-solid fa-leaf"></i></div>
+            <h2>VENTIRA</h2>
+        </div>
+        <div class="nav-links">
+            <div class="menu active" onclick="switchTab('dashboard')">
+                <i class="fa-solid fa-gauge"></i> Dashboard
+            </div>
+            <div class="menu" onclick="switchTab('about')">
+                <i class="fa-solid fa-circle-info"></i> About Us
+            </div>
+            <div class="menu" onclick="switchTab('contact')">
+                <i class="fa-solid fa-envelope"></i> Contact
+            </div>
+        </div>
+        <div class="logout-btn" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="user-badge"><i class="fa-solid fa-circle-user"></i> Admin</div>
+        </div>
+
+        <!-- DASHBOARD VIEW -->
+        <div id="view-dashboard" class="content-view">
+            <div class="dashboard-grid">
+
+                <!-- GAUGES -->
+                <div class="gauge-column">
+
+                    <!-- NODE 1 -->
+                    <div class="node-block">
+                        <p class="node-label">Node 1 — Inlet</p>
+                        <div class="gauge-row">
+                            <!-- Suhu N1 -->
+                            <div class="card gauge-card">
+                                <div class="gauge-svg-wrap">
+                                    <svg width="150" height="90" viewBox="0 0 150 90">
+                                        <!-- track arc: dari -180° ke 0° (semicircle bawah) -->
+                                        <path class="g-track" d="M 15 75 A 60 60 0 0 1 135 75"/>
+                                        <!-- fill arc -->
+                                        <path class="g-fill" id="arcSuhu1"
+                                              d="M 15 75 A 60 60 0 0 1 135 75"
+                                              stroke="#c6f135"
+                                              stroke-dasharray="188.5"
+                                              stroke-dashoffset="188.5"/>
+                                        <!-- needle -->
+                                        <g class="g-needle" id="needleSuhu1">
+                                            <line x1="75" y1="75" x2="75" y2="22" stroke="#e8e8e8" stroke-width="2.5" stroke-linecap="round"/>
+                                            <circle cx="75" cy="75" r="5" fill="#e8e8e8"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="gauge-val">
+                                    <div class="val" id="suhuN1Value">--°C</div>
+                                    <div class="lbl">Suhu</div>
+                                </div>
+                            </div>
+                            <!-- Kelembapan N1 -->
+                            <div class="card gauge-card">
+                                <div class="gauge-svg-wrap">
+                                    <svg width="150" height="90" viewBox="0 0 150 90">
+                                        <path class="g-track" d="M 15 75 A 60 60 0 0 1 135 75"/>
+                                        <path class="g-fill" id="arcHum1"
+                                              d="M 15 75 A 60 60 0 0 1 135 75"
+                                              stroke="#38bdf8"
+                                              stroke-dasharray="188.5"
+                                              stroke-dashoffset="188.5"/>
+                                        <g class="g-needle" id="needleHum1">
+                                            <line x1="75" y1="75" x2="75" y2="22" stroke="#e8e8e8" stroke-width="2.5" stroke-linecap="round"/>
+                                            <circle cx="75" cy="75" r="5" fill="#e8e8e8"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="gauge-val">
+                                    <div class="val" id="humN1Value">--%</div>
+                                    <div class="lbl">Kelembapan</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NODE 2 -->
+                    <div class="node-block">
+                        <p class="node-label">Node 2 — Tengah</p>
+                        <div class="gauge-row">
+                            <!-- Suhu N2 -->
+                            <div class="card gauge-card">
+                                <div class="gauge-svg-wrap">
+                                    <svg width="150" height="90" viewBox="0 0 150 90">
+                                        <path class="g-track" d="M 15 75 A 60 60 0 0 1 135 75"/>
+                                        <path class="g-fill" id="arcSuhu2"
+                                              d="M 15 75 A 60 60 0 0 1 135 75"
+                                              stroke="#c6f135"
+                                              stroke-dasharray="188.5"
+                                              stroke-dashoffset="188.5"/>
+                                        <g class="g-needle" id="needleSuhu2">
+                                            <line x1="75" y1="75" x2="75" y2="22" stroke="#e8e8e8" stroke-width="2.5" stroke-linecap="round"/>
+                                            <circle cx="75" cy="75" r="5" fill="#e8e8e8"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="gauge-val">
+                                    <div class="val" id="suhuN2Value">--°C</div>
+                                    <div class="lbl">Suhu</div>
+                                </div>
+                            </div>
+                            <!-- Kelembapan N2 -->
+                            <div class="card gauge-card">
+                                <div class="gauge-svg-wrap">
+                                    <svg width="150" height="90" viewBox="0 0 150 90">
+                                        <path class="g-track" d="M 15 75 A 60 60 0 0 1 135 75"/>
+                                        <path class="g-fill" id="arcHum2"
+                                              d="M 15 75 A 60 60 0 0 1 135 75"
+                                              stroke="#38bdf8"
+                                              stroke-dasharray="188.5"
+                                              stroke-dashoffset="188.5"/>
+                                        <g class="g-needle" id="needleHum2">
+                                            <line x1="75" y1="75" x2="75" y2="22" stroke="#e8e8e8" stroke-width="2.5" stroke-linecap="round"/>
+                                            <circle cx="75" cy="75" r="5" fill="#e8e8e8"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="gauge-val">
+                                    <div class="val" id="humN2Value">--%</div>
+                                    <div class="lbl">Kelembapan</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /gauge-column -->
+
+                <!-- CHARTS -->
+                <div class="chart-column">
+                    <div class="card chart-card">
+                        <div class="chart-card-header">
+                            <h3>Suhu Real-time</h3>
+                            <div class="legend">
+                                <div class="legend-dot"><span style="background:#c6f135"></span>Node 1</div>
+                                <div class="legend-dot"><span style="background:#64748b"></span>Node 2</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrap"><canvas id="suhuChart" role="img" aria-label="Grafik suhu real-time Node 1 dan Node 2"></canvas></div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="chart-card-header">
+                            <h3>Kelembapan Real-time</h3>
+                            <div class="legend">
+                                <div class="legend-dot"><span style="background:#38bdf8"></span>Node 1</div>
+                                <div class="legend-dot"><span style="background:#64748b"></span>Node 2</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrap"><canvas id="humChart" role="img" aria-label="Grafik kelembapan real-time Node 1 dan Node 2"></canvas></div>
+                    </div>
+                </div>
+
+            </div><!-- /dashboard-grid -->
+        </div><!-- /view-dashboard -->
+
+        <!-- ABOUT VIEW -->
+        <div id="view-about" class="content-view" style="display:none;">
+            <div class="card text-card">
+                <h2>Tentang Proyek Ventira</h2>
+                <p>Ventira adalah purwarupa sistem cerdas untuk pemantauan iklim mikro pada kandang ayam <em>broiler</em>. Proyek ini dirancang menggunakan teknologi <strong>Internet of Things (IoT)</strong> dengan mikrokontroler ESP32 yang terhubung ke cloud database Firebase.</p>
+                <p>Sistem ini terdiri dari <strong>2 node sensor</strong> (Inlet &amp; Tengah) yang mengukur suhu dan kelembapan secara real-time, serta <strong>1 node controller</strong> yang mengatur kipas exhaust dan lampu pemanas menggunakan algoritma <strong>Fuzzy Logic</strong>.</p>
+                <p>Tujuan utama dari sistem ini adalah mengurangi angka mortalitas ayam dan meningkatkan efisiensi peternak melalui kendali otomasi berbasis kecerdasan buatan.</p>
+                <div><span class="tech-tag"><i class="fa-solid fa-microchip"></i> ESP32 + Firebase + Fuzzy Logic + Real-time Monitoring</span></div>
+            </div>
+        </div>
+
+        <!-- CONTACT VIEW -->
+        <div id="view-contact" class="content-view" style="display:none;">
+            <div class="card contact-card">
+                <i class="fa-solid fa-envelope c-icon"></i>
+                <h2>Hubungi Tim Pengembang</h2>
+                <p>Jika Anda memiliki pertanyaan teknis atau masalah mengenai sistem kendali, silakan hubungi koordinator proyek melalui email berikut.</p>
+                <a href="mailto:naufal.jauhar10.j@gmail.com" class="email-link">
+                    <i class="fa-solid fa-envelope"></i>
+                    naufal.jauhar10.j@gmail.com
+                </a>
+                <p class="sub">Kelompok 1 | FTE Telkom University</p>
+            </div>
+        </div>
+
+    </div><!-- /main -->
+</div><!-- /app-screen -->
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
